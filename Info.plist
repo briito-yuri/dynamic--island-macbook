@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>DynamicIslandMac</string>
+    <key>CFBundleIdentifier</key><string>local.brito.ilha</string>
+    <key>CFBundleName</key><string>Dynamic Island Mac</string>
+    <key>CFBundleDisplayName</key><string>Dynamic Island Mac</string>
+    <key>CFBundleIconFile</key><string>Marca</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>LSUIElement</key><true/>
+    <key>LSMinimumSystemVersion</key><string>15.0</string>
+    <key>NSAppleEventsUsageDescription</key><string>O Dynamic Island Mac controla a reprodução no Música e no Spotify e lê a faixa atual e a capa.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key><string>O Dynamic Island Mac mostra os compromissos do Calendário neste Mac.</string>
+    <key>NSLocationUsageDescription</key><string>Use a localização aproximada do Mac para consultar o clima da sua região.</string>
+    <key>NSLocationWhenInUseUsageDescription</key><string>Use a localização aproximada do Mac para escolher o local da previsão.</string>
+    <key>NSAudioCaptureUsageDescription</key><string>O Dynamic Island Mac usa o áudio dos aplicativos para controlar seu volume individual.</string>
+</dict>
+</plist>
