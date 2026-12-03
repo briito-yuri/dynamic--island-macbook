@@ -206,6 +206,12 @@ final class Playback: ObservableObject {
 struct NowPlayingView: View {
     @Environment(\.islandPalette) private var palette
     @ObservedObject var playback: Playback
+    let activeAudioApp: AudioApp?
+
+    private var reportedTrack: MediaSnapshot? {
+        guard playback.track?.playing == true || activeAudioApp == nil else { return nil }
+        return playback.track
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
@@ -214,16 +220,20 @@ struct NowPlayingView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 11).fill(.purple.opacity(0.18))
                     Image(systemName: "music.note").font(.title2).foregroundStyle(.purple)
-                    if let artwork = playback.artwork {
-                        Image(nsImage: artwork).resizable().scaledToFill()
-                    } else if let url = playback.track?.artworkURL {
-                        AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
+                    if let track = reportedTrack {
+                        if let artwork = playback.artwork {
+                            Image(nsImage: artwork).resizable().scaledToFill()
+                        } else if let url = track.artworkURL {
+                            AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
+                        }
+                    } else if let icon = activeAudioApp?.icon {
+                        Image(nsImage: icon).resizable().scaledToFit().padding(16)
                     }
                 }
                 .frame(width: 82, height: 82)
                 .clipShape(.rect(cornerRadius: 11))
                 .accessibilityHidden(true)
-                if let track = playback.track {
+                if let track = reportedTrack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(track.title).font(.system(size: 14, weight: .semibold)).lineLimit(1).help(track.title)
                         Text(track.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -237,6 +247,12 @@ struct NowPlayingView: View {
                                 label: track.playing ? "Pausar" : "Retomar")
                         control(.next, icon: "forward.end.fill", label: "Próxima faixa")
                     }.disabled(playback.sending)
+                } else if let activeAudioApp {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(activeAudioApp.name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                        Text("Reproduzindo áudio").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
                 } else {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(playback.message).font(.callout).foregroundStyle(.secondary)

@@ -20,7 +20,7 @@ Move the pointer over the island to expand it. The compact bar shows the number 
 
 - **Agents** shows the project, current task, and recent activity when available. Subagents are nested below their parent. If a session reports a working directory, you can open it in Finder. The app detects Codex and Antigravity sessions locally and can use local Octo labels to identify projects. The preview uses sample sessions.
 - **Files** accepts items dragged from Finder and shares them through AirDrop, Mail, or the macOS share menu. Removing an item from the panel keeps the original file.
-- **Mixer** adjusts volume by application and offers playback controls for Apple Music and Spotify.
+- **Mixer** adjusts volume by application and shows the active audio source, including browsers playing video. Apple Music and Spotify also provide track details and playback controls.
 - **Agenda** brings today’s calendar events and alarm timers into the panel.
 - **Weather** shows conditions and the forecast for a selected city, with a shortcut to Apple Weather.
 

@@ -692,7 +692,7 @@ struct IslandMixer: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            NowPlayingView(playback: playback)
+            NowPlayingView(playback: playback, activeAudioApp: mixer.apps.first(where: \.playing))
             HStack {
                 Text("Volume por aplicativo").font(.system(size: 17, weight: .bold))
                 Spacer()
