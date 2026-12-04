@@ -1,0 +1,8 @@
+{
+  "resumo": "Painel nativo no topo do macOS para sessões do Codex e Antigravity, arquivos do Finder, áudio e agenda.",
+  "resumo_en": "Native macOS panel tracking active Codex & Antigravity sessions, Finder drops, audio, and calendar.",
+  "resumo_de": "Natives macOS-Panel für aktive Codex- & Antigravity-Sitzungen, Finder-Dateien, Audio und Kalender.",
+  "resumo_fr": "Panneau natif macOS suivant les sessions Codex & Antigravity, fichiers Finder, audio et calendrier.",
+  "stack": ["Swift", "SwiftUI", "AppKit", "Core Audio"],
+  "badge": "MACOS"
+}
